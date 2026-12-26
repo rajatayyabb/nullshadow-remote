@@ -1,0 +1,26 @@
+# NullShadow Remote — authorization scope
+# ONLY targets listed here can be touched. Everything else is refused.
+# Add your own CTF boxes / lab network / machines you have permission to test.
+
+targets:
+  # CIDR ranges or single IPs/hostnames you are authorized to test
+  - 10.10.10.0/24        # HTB lab
+  - 10.10.11.0/24        # HTB lab
+  - 127.0.0.1            # localhost
+  - 192.168.56.0/24      # your local VM lab
+
+# Tool categories that require explicit confirmation before they run.
+# (Recon/enumeration run freely inside scope; these pause for your "yes".)
+confirm_required:
+  - exploitation
+  - password_attacks
+  - web_exploit        # e.g. sqlmap data dump
+  - post_exploitation
+
+# Hard stop: never run these, regardless of confirmation.
+blocked:
+  - denial_of_service
+
+policy:
+  max_runtime_seconds: 900
+  log_everything: true
